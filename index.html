@@ -1,0 +1,173 @@
+Python 3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)] on win32
+Enter "help" below or click "Help" above for more information.
+>>> f=0
+... print("Введите ФИО:")
+... name=input()
+... print("Введите возраст:")
+... vozr=int(input())
+... if vozr < 18:
+...     print("Кредит не может быть одобрен")
+... if vozr > 75:
+...     print("Кредит не может быть одобрен")
+... if 18<=vozr<=21:
+...     f=f+1
+... elif 22<=vozr<=25:
+...     f=f+2
+... elif 26<=vozr<=35:
+...     f=f+3
+... elif 36<=vozr<=50:
+...     f=f+4
+... elif 51<=vozr<=60:
+...     f=f+5
+... elif 61<=vozr<=75:
+...     f=f+1
+... print("Тип занятости:")
+... print("a) безработный")
+... print("b) пенсионер")
+... print("c) наемный рабочий ")
+... print("d) студент")
+... print("k) ИП")
+... print("l) самозанятый")
+... zan=input("Введите значение:")
+... if zan in ["a", "b", "c", "d", "k", "l"]:
+...     if zan=="a":
+...         f=f+0
+...     elif zan=="b":
+...         f=f+0
+...     elif zan=="c":
+...         f=f+5
+...     elif zan=="d":
+...         f=f+3
+...     elif zan == "k":
+...         f=f+10
+...     elif zan=="l":
+...         f=f+10
+... else:
+...     print("ошибка")
+... print("Срок постоянной работы:")
+... print("a) более 3(трёх) месяцев")
+... print("b) менее 3(трёх) месяцев")
+... print("c) отстутствует")
+... sr=input("Введите значение:")
+... if sr in ["a", "b", "c"]:
+...     if sr=="a":
+...         f=f+10
+...     elif sr=="b":
+...         f=f+5
+...     elif sr=="c":
+        f=f+0
+else:
+    print("Ошибка")
+print("Общий доход:")
+doh=int(input())
+print("Ваше семейное положение:")
+print("a) женат/замужем")
+print("b) одинок(а)")
+fam=input("Введите значение:")
+if fam in ["a", "b"]:
+    if fam=="a":
+        f=f+0
+    if fam=="b":
+        f=f+0
+else:
+    print("ошибка")
+print('Зарплата супруги/супруга:')
+zp=int(input())
+print('Количество иждивенцев:')
+det=int(input())
+print("Кредитная история:")
+print("a) история отсутствует")
+print("b) просрочки отсутствуют")
+print("c) погашенный кредит с просрочками")
+print("d) долг не погашен")
+istoria=input("Введите значение:")
+if istoria in ["a", "b", "c", "d"]:
+    if istoria=="a":
+        f=f+0
+    elif istoria=="b":
+        f=f+10
+    elif istoria=="c":
+        f=f+5
+    elif istoria=="d":
+        f=f-5
+else:
+    print("ошибка")
+print("Вид жилья:")
+print("a) в собственности")
+print("b) в аренду")
+print("c) общежитие")
+print("d) в собственности родственников/знакомых")
+home=input("Введите значение:")
+if home in ["a", "b", "c", "d"]:
+    if home=="a":
+        f=f+10
+    elif home=="b":
+        f=f+0
+    elif home=="c":
+        f=f+0
+    elif home=="d":
+        f=f+0
+else:
+    print("ошибка")
+print("Гражданство:")
+print("a) РФ")
+print("b) ВНЖ")
+gr=input("Введите значение:")
+if gr in ["a"]:
+    if gr=="a":
+        f=f+0
+else:
+    print("Кредит не может быть одобрен")
+    exit()
+print("Цели кредита:")
+print("a) образование")
+print("b) медицина")
+print("c) автомобиль")
+print("d) другое")
+goal=input("Введите значение:")
+if goal in ["a", "b", "c", "d"]:
+    if goal=="a":
+        f=f+0
+    if goal=="b":
+        f=f+0
+    if goal=="c":
+        f=f+0
+    if goal=="d":
+        f=f+0
+else:
+        print("ошибка")
+print("Сумма, которую хотите взять в кредит:")
+summ=int(input())
+print("Срок, на который хотите взять кредит (месяцы):")
+srok=int(input())
+R=0
+if 0<=f<=9 and goal!="a":
+    print("Кредит не одобрен, приносим свои извинения")
+    exit()
+elif 10<=f<=18 and goal!="a":
+    R=46/100
+elif 19<=f<=27 and goal!="a":
+    R=37.4/100
+elif 28<=f<=36 and goal!="a":
+    R=27.6/100
+elif 37<=f<=45 and goal!="a":
+    R=23/100
+elif 1<=f<=45 and goal=="a":
+    R=3/100
+if zp==0:
+    cvob=(doh+zp)-((1+det)*20000)
+else:
+   if zp<(1+deti)*20000:
+       cvob=(doh+zp)-((1+deti)*20000)
+   if zp>=(1+deti)*20000:
+       cvob=doh-20000
+M=R/12
+P=summ*(M*(1+M)**srok)/((1+M)**srok-1)
+P=int(P//1)
+R=round(R*100,2)
+if P<=cvob:
+    print("Вам одобрен кредит на сумму:", summ)
+    print("Срок выплаты:", srok)
+    print("Процентная ставка:", R, "%")
+    print("Размер ежемесячного платежа", P)
+else:
